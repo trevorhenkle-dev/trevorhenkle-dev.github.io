@@ -14,8 +14,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Makes the website display properly on phones and tablets -->
 
-    <title>My First Website</title>
+    <title>Trevor Henkle | Personal Website</title>
     <!-- Text shown on the browser tab -->
+
 
     <style>
         /* CSS controls what the website LOOKS like */
@@ -30,8 +31,12 @@
         header {
             background-color: navy;
             color: white;
-            padding: 30px;
+            padding: 40px;
             text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
         }
 
         nav {
@@ -46,10 +51,14 @@
             text-decoration: none;
         }
 
+        nav a:hover {
+            text-decoration: underline;
+        }
+
         main {
             max-width: 900px;
             margin: 30px auto;
-            padding: 20px;
+            padding: 25px;
             background-color: white;
         }
 
@@ -60,6 +69,19 @@
         button {
             padding: 10px 20px;
             cursor: pointer;
+        }
+
+        .github-link {
+            display: inline-block;
+            background-color: navy;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .github-link:hover {
+            background-color: #333;
         }
 
         footer {
@@ -81,9 +103,9 @@
          ========================= -->
 
     <header>
-        <h1>My First Website</h1>
+        <h1>Trevor Henkle</h1>
 
-        <p>I am learning how HTML works.</p>
+        <p>Welcome to my personal website.</p>
     </header>
 
 
@@ -92,8 +114,9 @@
          ========================= -->
 
     <nav>
-        <a href="#about">About</a>
-        <a href="#html">HTML</a>
+        <a href="#about">About Me</a>
+        <a href="#learning">What I'm Learning</a>
+        <a href="#github">GitHub</a>
         <a href="#contact">Contact</a>
     </nav>
 
@@ -104,62 +127,54 @@
 
     <main>
 
-        <!-- A section groups related content -->
+
+        <!-- ABOUT ME SECTION -->
+
         <section id="about">
 
-            <h2>About This Website</h2>
+            <h2>About Me</h2>
 
             <p>
-                This is a paragraph. Paragraphs are created with
-                the &lt;p&gt; tag.
+                Hi, my name is Trevor Henkle. I created this website
+                while learning how to build and publish webpages using
+                HTML, CSS, JavaScript, and GitHub Pages.
             </p>
 
             <p>
-                You can make text <strong>bold</strong>
-                or <em>italicized</em>.
+                This website is also a place where I can continue
+                practicing web development and add future projects.
             </p>
 
         </section>
 
 
-        <section id="html">
+        <!-- WHAT I'M LEARNING SECTION -->
 
-            <h2>Things I Am Learning</h2>
+        <section id="learning">
 
-            <!-- Unordered list -->
+            <h2>What I'm Learning</h2>
+
+            <p>
+                I am learning how the different parts of a website
+                work together.
+            </p>
+
             <ul>
-                <li>HTML creates the structure.</li>
-                <li>CSS controls the appearance.</li>
-                <li>JavaScript adds behavior.</li>
+                <li><strong>HTML</strong> creates the structure and content of a webpage.</li>
+
+                <li><strong>CSS</strong> controls the appearance and design.</li>
+
+                <li><strong>JavaScript</strong> adds interaction and behavior.</li>
+
+                <li><strong>GitHub Pages</strong> allows me to publish my website online.</li>
             </ul>
 
 
-            <h3>Example Link</h3>
+            <h3>JavaScript Example</h3>
 
-            <a href="https://www.google.com" target="_blank">
-                Visit Google
-            </a>
-
-            <!--
-                href = where the link goes
-                target="_blank" = open it in a new tab
-            -->
-
-
-            <h3>Example Image</h3>
-
-            <img
-                src="https://via.placeholder.com/300"
-                alt="Example placeholder image"
-            >
-
-            <!--
-                src = image location
-                alt = description of the image
-            -->
-
-
-            <h3>Example Button</h3>
+            <p>
+                The button below uses JavaScript to change the text on the page.
+            </p>
 
             <button onclick="showMessage()">
                 Click Me
@@ -170,13 +185,39 @@
         </section>
 
 
+        <!-- GITHUB SECTION -->
+
+        <section id="github">
+
+            <h2>My GitHub</h2>
+
+            <p>
+                The code for this website is hosted on my GitHub account.
+            </p>
+
+            <a
+                class="github-link"
+                href="https://github.com/trevorhenkle-dev"
+                target="_blank"
+            >
+                Visit My GitHub
+            </a>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
         <section id="contact">
 
-            <h2>Contact Form</h2>
+            <h2>Contact Form Example</h2>
 
-            <!-- Forms collect information from users -->
+            <p>
+                This is an example of how HTML forms can collect
+                information from a user.
+            </p>
 
-            <form>
+            <form onsubmit="return false;">
 
                 <label for="name">Name:</label>
 
@@ -214,7 +255,11 @@
          ========================= -->
 
     <footer>
-        <p>© 2026 My First Website</p>
+
+        <p>© 2026 Trevor Henkle</p>
+
+        <p>Created with HTML, CSS, and JavaScript</p>
+
     </footer>
 
 
@@ -228,10 +273,11 @@
         function showMessage() {
 
             document.getElementById("message").textContent =
-                "You just used JavaScript!";
+                "You just activated JavaScript on Trevor's website!";
 
         }
     </script>
+
 
 </body>
 
