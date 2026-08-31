@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 document -->
+
+<html lang="en">
+<!-- <html> wraps the ENTIRE webpage -->
+
+<head>
+    <!-- The <head> contains information ABOUT the webpage.
+         Most of this is not directly visible on the page. -->
+
+    <meta charset="UTF-8">
+    <!-- Allows normal letters, symbols, emojis, etc. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the website display properly on phones and tablets -->
+
+    <title>My First Website</title>
+    <!-- Text shown on the browser tab -->
+
+    <style>
+        /* CSS controls what the website LOOKS like */
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+            margin: 0;
+        }
+
+        header {
+            background-color: navy;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- EVERYTHING inside <body> appears on the actual webpage -->
+
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+
+    <header>
+        <h1>My First Website</h1>
+
+        <p>I am learning how HTML works.</p>
+    </header>
+
+
+    <!-- =========================
+         NAVIGATION
+         ========================= -->
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#html">HTML</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main>
+
+        <!-- A section groups related content -->
+        <section id="about">
+
+            <h2>About This Website</h2>
+
+            <p>
+                This is a paragraph. Paragraphs are created with
+                the &lt;p&gt; tag.
+            </p>
+
+            <p>
+                You can make text <strong>bold</strong>
+                or <em>italicized</em>.
+            </p>
+
+        </section>
+
+
+        <section id="html">
+
+            <h2>Things I Am Learning</h2>
+
+            <!-- Unordered list -->
+            <ul>
+                <li>HTML creates the structure.</li>
+                <li>CSS controls the appearance.</li>
+                <li>JavaScript adds behavior.</li>
+            </ul>
+
+
+            <h3>Example Link</h3>
+
+            <a href="https://www.google.com" target="_blank">
+                Visit Google
+            </a>
+
+            <!--
+                href = where the link goes
+                target="_blank" = open it in a new tab
+            -->
+
+
+            <h3>Example Image</h3>
+
+            <img
+                src="https://via.placeholder.com/300"
+                alt="Example placeholder image"
+            >
+
+            <!--
+                src = image location
+                alt = description of the image
+            -->
+
+
+            <h3>Example Button</h3>
+
+            <button onclick="showMessage()">
+                Click Me
+            </button>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <section id="contact">
+
+            <h2>Contact Form</h2>
+
+            <!-- Forms collect information from users -->
+
+            <form>
+
+                <label for="name">Name:</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                >
+
+                <br><br>
+
+                <label for="email">Email:</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                >
+
+                <br><br>
+
+                <button type="submit">
+                    Submit
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer>
+        <p>© 2026 My First Website</p>
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+         ========================= -->
+
+    <script>
+        // JavaScript controls what the website DOES.
+
+        function showMessage() {
+
+            document.getElementById("message").textContent =
+                "You just used JavaScript!";
+
+        }
+    </script>
+
+</body>
+
+</html>
