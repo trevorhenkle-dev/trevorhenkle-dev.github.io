@@ -1,282 +1,805 @@
 <!DOCTYPE html>
-<!-- Tells the browser this is a modern HTML5 document -->
-
 <html lang="en">
-<!-- <html> wraps the ENTIRE webpage -->
 
 <head>
-    <!-- The <head> contains information ABOUT the webpage.
-         Most of this is not directly visible on the page. -->
-
     <meta charset="UTF-8">
-    <!-- Allows normal letters, symbols, emojis, etc. -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Makes the website display properly on phones and tablets -->
 
-    <title>Trevor Henkle | Personal Website</title>
-    <!-- Text shown on the browser tab -->
-
+    <title>Trevor Henkle | Business Analytics & Finance</title>
 
     <style>
-        /* CSS controls what the website LOOKS like */
+
+        /* ================================
+           GENERAL PAGE STYLING
+           ================================ */
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
             margin: 0;
+            background-color: #f4f6f8;
+            color: #1f2933;
+            line-height: 1.6;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        /* ================================
+           HEADER
+           ================================ */
+
         header {
-            background-color: navy;
+            background-color: #102a43;
             color: white;
-            padding: 40px;
             text-align: center;
+            padding: 55px 20px 45px;
         }
 
         header h1 {
-            margin-bottom: 10px;
+            font-size: 42px;
+            margin: 0 0 8px;
         }
 
+        header .subtitle {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .contact-info {
+            font-size: 15px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================================
+           NAVIGATION
+           ================================ */
+
         nav {
-            background-color: #333;
-            padding: 12px;
+            background-color: #243b53;
             text-align: center;
+            padding: 14px;
+            position: sticky;
+            top: 0;
         }
 
         nav a {
             color: white;
-            margin: 0 15px;
             text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
         }
 
         nav a:hover {
             text-decoration: underline;
         }
 
+
+        /* ================================
+           MAIN CONTENT
+           ================================ */
+
         main {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 25px;
-            background-color: white;
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
         }
 
         section {
-            margin-bottom: 40px;
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
 
-        button {
-            padding: 10px 20px;
-            cursor: pointer;
+        section h2 {
+            color: #102a43;
+            border-bottom: 2px solid #d9e2ec;
+            padding-bottom: 8px;
+            margin-top: 0;
         }
 
-        .github-link {
+
+        /* ================================
+           RESUME ENTRIES
+           ================================ */
+
+        .entry {
+            margin-bottom: 30px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .entry-heading h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #243b53;
+        }
+
+        .location {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .entry-subheading {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            font-style: italic;
+            margin: 4px 0 10px;
+        }
+
+        .date {
+            white-space: nowrap;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+
+        /* ================================
+           SKILLS
+           ================================ */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .skill-box {
+            background-color: #f0f4f8;
+            padding: 18px;
+            border-radius: 6px;
+        }
+
+        .skill-box h3 {
+            margin-top: 0;
+            color: #243b53;
+        }
+
+
+        /* ================================
+           LINKS / BUTTONS
+           ================================ */
+
+        .button-area {
+            margin-top: 22px;
+        }
+
+        .button {
             display: inline-block;
-            background-color: navy;
-            color: white;
+            background-color: #ffffff;
+            color: #102a43;
             padding: 10px 18px;
+            margin: 5px;
             text-decoration: none;
+            font-weight: bold;
             border-radius: 5px;
         }
 
-        .github-link:hover {
-            background-color: #333;
+        .button:hover {
+            background-color: #d9e2ec;
         }
 
+
+        /* ================================
+           FOOTER
+           ================================ */
+
         footer {
-            background-color: #222;
-            color: white;
             text-align: center;
-            padding: 20px;
+            background-color: #102a43;
+            color: white;
+            padding: 25px;
+            margin-top: 40px;
         }
+
+
+        /* ================================
+           MOBILE DEVICES
+           ================================ */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            .entry-heading,
+            .entry-subheading {
+                display: block;
+            }
+
+            .location,
+            .date {
+                display: block;
+                margin-top: 3px;
+            }
+        }
+
     </style>
 </head>
 
 
 <body>
-    <!-- EVERYTHING inside <body> appears on the actual webpage -->
 
 
-    <!-- =========================
+    <!-- ================================
          HEADER
-         ========================= -->
+         ================================ -->
 
     <header>
+
         <h1>Trevor Henkle</h1>
 
-        <p>Welcome to my personal website.</p>
+        <div class="subtitle">
+            Business Analytics & Finance | NCAA Division I Student-Athlete
+        </div>
+
+        <div class="contact-info">
+
+            Zionsville, IN
+            &nbsp; | &nbsp;
+
+            <a href="tel:3178402476">
+                (317) 840-2476
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <a href="mailto:henklet1@udayton.edu">
+                henklet1@udayton.edu
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <a
+                href="https://linkedin.com/in/trevor-henkle"
+                target="_blank"
+            >
+                LinkedIn
+            </a>
+
+        </div>
+
+
+        <div class="button-area">
+
+            <a
+                class="button"
+                href="mailto:henklet1@udayton.edu"
+            >
+                Email Me
+            </a>
+
+            <a
+                class="button"
+                href="https://linkedin.com/in/trevor-henkle"
+                target="_blank"
+            >
+                View LinkedIn
+            </a>
+
+        </div>
+
     </header>
 
 
-    <!-- =========================
+
+    <!-- ================================
          NAVIGATION
-         ========================= -->
+         ================================ -->
 
     <nav>
-        <a href="#about">About Me</a>
-        <a href="#learning">What I'm Learning</a>
-        <a href="#github">GitHub</a>
-        <a href="#contact">Contact</a>
+
+        <a href="#education">Education</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#involvement">Involvement</a>
+
+        <a href="#skills">Skills</a>
+
     </nav>
 
 
-    <!-- =========================
-         MAIN CONTENT
-         ========================= -->
 
     <main>
 
 
-        <!-- ABOUT ME SECTION -->
+        <!-- ================================
+             EDUCATION
+             ================================ -->
 
-        <section id="about">
+        <section id="education">
 
-            <h2>About Me</h2>
+            <h2>Education</h2>
 
-            <p>
-                Hi, my name is Trevor Henkle. I created this website
-                while learning how to build and publish webpages using
-                HTML, CSS, JavaScript, and GitHub Pages.
-            </p>
 
-            <p>
-                This website is also a place where I can continue
-                practicing web development and add future projects.
-            </p>
+            <div class="entry">
+
+                <div class="entry-heading">
+
+                    <h3>University of Dayton</h3>
+
+                    <div class="location">
+                        Dayton, OH
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Bachelor of Science in Business Administration
+                    </div>
+
+                    <div class="date">
+                        Expected Graduation: May 2027
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Double-major in Business Analytics and Finance
+                    </li>
+
+                    <li>
+                        3.6 GPA
+                    </li>
+
+                    <li>
+                        NCAA Division I student-athlete
+                    </li>
+
+                    <li>
+                        Pioneer Football League Academic Honor Roll
+                    </li>
+
+                    <li>
+                        Named to Dean's List
+                    </li>
+
+                    <li>
+                        Member of the Data Analytics Club
+                    </li>
+
+                    <li>
+                        Presidential Merit Scholarship Recipient
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="entry">
+
+                <div class="entry-heading">
+
+                    <h3>Zionsville Community High School</h3>
+
+                    <div class="location">
+                        Zionsville, IN
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Honors Diploma
+                    </div>
+
+                    <div class="date">
+                        August 2020 – May 2024
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        4.1 GPA; 1480 SAT
+                    </li>
+
+                    <li>
+                        National Honor Society
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================
+             EXPERIENCE
+             ================================ -->
+
+        <section id="experience">
+
+            <h2>Experience</h2>
+
+
+            <div class="entry">
+
+                <div class="entry-heading">
+
+                    <h3>Zotec Partners</h3>
+
+                    <div class="location">
+                        Carmel, IN
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Data Analytics Intern
+                    </div>
+
+                    <div class="date">
+                        June 2026 – July 2026
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Developed two AWS Step Functions state machines
+                        to automate the refresh of Tableau workbooks used
+                        in insurance carrier negotiations to support
+                        improved client rates.
+                    </li>
+
+                    <li>
+                        Integrated AWS Glue, Lambda, Athena, EventBridge,
+                        and S3 to orchestrate reliable, automated data
+                        workflows.
+                    </li>
+
+                    <li>
+                        Presented a 15-minute overview of the automation
+                        projects to senior staff, communicating technical
+                        implementation and business impact.
+                    </li>
+
+                    <li>
+                        Deployed both state machines to production,
+                        reducing manual effort and saving the Revenue
+                        Cycle Intelligence team approximately 2 developer
+                        hours per week.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="entry">
+
+                <div class="entry-heading">
+
+                    <h3>Zotec Partners</h3>
+
+                    <div class="location">
+                        Carmel, IN
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Product Development Intern
+                    </div>
+
+                    <div class="date">
+                        June 2025 – July 2025
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Developed end-of-month client usage analysis using
+                        TARGIT Decision Suite, supporting executive-level
+                        reporting.
+                    </li>
+
+                    <li>
+                        Delivered a 15-minute presentation regarding the
+                        EOM report to senior staff.
+                    </li>
+
+                    <li>
+                        Workstream was adopted into production, ultimately
+                        saving an entire analytics team from excess labor.
+                    </li>
+
+                </ul>
+
+            </div>
 
         </section>
 
 
-        <!-- WHAT I'M LEARNING SECTION -->
 
-        <section id="learning">
+        <!-- ================================
+             INVOLVEMENT
+             ================================ -->
 
-            <h2>What I'm Learning</h2>
+        <section id="involvement">
 
-            <p>
-                I am learning how the different parts of a website
-                work together.
-            </p>
-
-            <ul>
-                <li><strong>HTML</strong> creates the structure and content of a webpage.</li>
-
-                <li><strong>CSS</strong> controls the appearance and design.</li>
-
-                <li><strong>JavaScript</strong> adds interaction and behavior.</li>
-
-                <li><strong>GitHub Pages</strong> allows me to publish my website online.</li>
-            </ul>
+            <h2>Involvement</h2>
 
 
-            <h3>JavaScript Example</h3>
+            <div class="entry">
 
-            <p>
-                The button below uses JavaScript to change the text on the page.
-            </p>
+                <div class="entry-heading">
 
-            <button onclick="showMessage()">
-                Click Me
-            </button>
+                    <h3>NCAA Division I Football</h3>
 
-            <p id="message"></p>
+                    <div class="location">
+                        Dayton, OH
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Kicker, University of Dayton
+                    </div>
+
+                    <div class="date">
+                        June 2024 – Present
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Demonstrates disciplined time management and
+                        accountability while meeting the demands of a
+                        40+ hour/week collegiate athletics schedule.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="entry">
+
+                <div class="entry-heading">
+
+                    <h3>High School Varsity Football</h3>
+
+                    <div class="location">
+                        Zionsville, IN
+                    </div>
+
+                </div>
+
+
+                <div class="entry-subheading">
+
+                    <div>
+                        Kicker and Punter, ZCHS
+                    </div>
+
+                    <div class="date">
+                        August 2022 – November 2023
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Indiana HS Football 6A All-State and HCC
+                        All-Conference (2023)
+                    </li>
+
+                    <li>
+                        Indiana HS Football Academic All-State (2023)
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================
+             SKILLS
+             ================================ -->
+
+        <section id="skills">
+
+            <h2>Skills & Certifications</h2>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill-box">
+
+                    <h3>Analytics & Technology</h3>
+
+                    <ul>
+
+                        <li>AWS</li>
+
+                        <li>Tableau</li>
+
+                        <li>TARGIT Decision Suite</li>
+
+                        <li>Excel</li>
+
+                        <li>Cursor prompting</li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <div class="skill-box">
+
+                    <h3>Programming & Data</h3>
+
+                    <ul>
+
+                        <li>SQL</li>
+
+                        <li>Python</li>
+
+                        <li>JSONata</li>
+
+                        <li>R</li>
+
+                        <li>Power BI</li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <div class="skill-box">
+
+                    <h3>Professional Skills</h3>
+
+                    <ul>
+
+                        <li>Data analysis</li>
+
+                        <li>Time management</li>
+
+                        <li>Attention to detail</li>
+
+                        <li>Technical communication</li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <div class="skill-box">
+
+                    <h3>Certifications</h3>
+
+                    <ul>
+
+                        <li>
+                            Google AI Essentials Specialization Course
+                            (February 2026)
+                        </li>
+
+                        <li>
+                            Generative AI, workflow automation,
+                            responsible AI
+                        </li>
+
+                        <li>
+                            Google Prompting Essentials
+                            (March 2026)
+                        </li>
+
+                        <li>
+                            Prompt engineering, iterative design,
+                            task optimization
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </div>
 
         </section>
 
-
-        <!-- GITHUB SECTION -->
-
-        <section id="github">
-
-            <h2>My GitHub</h2>
-
-            <p>
-                The code for this website is hosted on my GitHub account.
-            </p>
-
-            <a
-                class="github-link"
-                href="https://github.com/trevorhenkle-dev"
-                target="_blank"
-            >
-                Visit My GitHub
-            </a>
-
-        </section>
-
-
-        <!-- CONTACT SECTION -->
-
-        <section id="contact">
-
-            <h2>Contact Form Example</h2>
-
-            <p>
-                This is an example of how HTML forms can collect
-                information from a user.
-            </p>
-
-            <form onsubmit="return false;">
-
-                <label for="name">Name:</label>
-
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter your name"
-                >
-
-                <br><br>
-
-                <label for="email">Email:</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                >
-
-                <br><br>
-
-                <button type="submit">
-                    Submit
-                </button>
-
-            </form>
-
-        </section>
 
     </main>
 
 
-    <!-- =========================
+
+    <!-- ================================
          FOOTER
-         ========================= -->
+         ================================ -->
 
     <footer>
 
-        <p>© 2026 Trevor Henkle</p>
+        <p>
+            © 2026 Trevor Henkle
+        </p>
 
-        <p>Created with HTML, CSS, and JavaScript</p>
+        <p>
+            Built with HTML and CSS • Hosted with GitHub Pages
+        </p>
 
     </footer>
-
-
-    <!-- =========================
-         JAVASCRIPT
-         ========================= -->
-
-    <script>
-        // JavaScript controls what the website DOES.
-
-        function showMessage() {
-
-            document.getElementById("message").textContent =
-                "You just activated JavaScript on Trevor's website!";
-
-        }
-    </script>
 
 
 </body>
